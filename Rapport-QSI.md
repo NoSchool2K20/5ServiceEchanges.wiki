@@ -31,13 +31,30 @@ d’élévation de privilège est validée
 
 ### Gestion de l'équipe
 
+L'équipe s'est organisée de manière structurée. Mathieu et Anass ont travaillé ensemble sur le sujet RabbitMQ, et Alexis et Edouard ensemble sur l'envoi de mail. Afin de rester coordonnée, nous avons mis en place un weekly meeting afin de voir voir l'avancement du projet et les points de blocages de chacun. Pour communiquer, l'équipe à dans un premier temps utilisé Slack, puis dans un second temps a migré sur Discord, outil mieux maîtrisé avec des possibilités de pouvoir utiliser un channel vocal pour faire des réunions mais aussi diffuser leurs écrans en direct.
 
 ### Réalisation
+- Parler de RabbitMQ
+- Parler de Sendgrid
+- Parler de notre solution de cron/manip CSV
+- Code exemple?
 
 ### Documentations
 
+L'intégralité des documentations technique se trouvent sur le wiki du projet.
+Une documentation sur RabbitMQ est disponible, ainsi qu'une documentation sur SendGrid.
+
 ## Partie DSI
 
+Cette partie concerne notre rôle de DSI. Pour bien s'organiser, nous avons décidé d’élire 2 personnes de notre groupe qui sont responsables de la communication pour le projet. Il s'agit de Mathieu et d'Alexis.
+
 ### Gestion des équipes
+- Organsation des groupes : 1 chef par grp , donnez les noms
+- Gestion des risques, les schemas qu'on à fait 
+- Outillage : slack /discord organisation ..
+- Réunion weekly avec les différents groupes 
 
 ### Documentation
+
+L'intégralité des documentations de la DSI se trouvent sur le wiki du projet Organisation disponible au lien suivant : 
+- mettre le lien et détaillé la documentation que l'on met dedans
