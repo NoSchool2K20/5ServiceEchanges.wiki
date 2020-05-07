@@ -39,15 +39,62 @@ d’élévation de privilège est validée
 L'équipe s'est organisée de manière structurée. Mathieu et Anass ont travaillé ensemble sur le sujet RabbitMQ, Alexis et Edouard ensemble sur l'envoi de mail. Afin de rester coordonnée, nous avons mis en place un weekly meeting afin de voir voir l'avancement du projet et les points de blocages de chacun. Pour communiquer, l'équipe à dans un premier temps utilisé Slack, puis dans un second temps a migré sur Discord, outil mieux maîtrisé avec des possibilités de pouvoir utiliser un channel vocal pour faire des réunions mais aussi diffuser leurs écrans en direct.
 
 ### Réalisation
-- Parler de RabbitMQ
-- Parler de Sendgrid
-- Parler de notre solution de cron/manip CSV MVP -> Ce que devrait faire pour avoir un modèle complet.
-- Code exemple?
+
+Notre projet à été rythmée en deux temps. Dans un premier temps, nous devions atteindre un MVP assez complet. 
+Ce MVP à été quasiment atteint (4/6 stories), la partie manquante étant la manipulation du CSV. Du à des retards des différents groupes, nous avons décidé avec l'accord du client de retravailler sur le MVP, en décalant le rendu d'un mois. Notre partie à été peu affecté par ce changement de MVP : La seule chose supprimé étant la sauvegarde sur S3 demandé par le client. Avec le temps accordée en plus, nous avons réussis à mettre en place une solution complète répondant aux users stories.
+Nous allons donc vous présenter notre réalisation dans l'ordre suivant : 
+- RabbitMQ et la gestion des messages.
+- Sendgrid et les envois d'email.
+- Manipulation du CSV et cron mensuel
+
+1) RabbitMQ et la gestion des messages.
+
+RabbitMQ est un message broker, son rôle est de transporter et router les messages depuis les publishers vers les consumers. Le broker utilise les exchanges et bindings pour savoir si il doit délivrer, ou non, le message dans la queue.
+
+Voici le fonctionnement global du broker :
+
+Le publisher va envoyer un message dans un exchange qui va, en fonction du binding, router le message vers la ou les queues. Ensuite un consumer va consommer les messages.
+
+L'équipe à donc installé rabbitMQ et donner les accès à tout les équipes afin de pouvoir vérifier leurs corrects utilisation de RabbitMQ dans leurs projets. 
+Nous avons également travaillé sur le modèle attendu dans les messages afin que tout le monde est le même format. Ce format à été principalement influencé par les attendus Sendgrid.
+Voici un format de message JSON valable:
+```
+{
+  "personalizations": [
+    {
+      "to": [
+        {
+          "email": "alexis.bels@hotmail.fr",
+          "name": "Alexis Bels"
+        }
+      ],
+      "subject": "Beau Sujet"
+    }
+  ],
+  "from": {
+    "email": "alexis.bels@outlook.fr",
+    "name": "Alexis Belss"
+  },
+  "content": [{
+    "type": "text/plain",
+    "value": "corps du mail..."
+  }]
+}
+```
+Chaque groupe devra donc pousser un message de ce format dans les différentes queues mise en place par notre équipe.
+Nous avons écris la partie qui permet de se connecter aux queues afin de pouvoir les dépilés grâce à la librairie bs-amqp-connection-manager. Nous avons également communiqué avec le développeur de cette librairie afin d'avoir des exemples de son api, ce qui nous à permis d'également aiguillé nos camarades vers la documentation que le développeur à mis en place.
+
+2) Sendgrid et les envois d'email
+
+
+3) Manipulation du CSV et cron mensuel
+
+
 
 ### Documentations
 
 L'intégralité des documentations technique se trouvent sur le wiki du projet.
-Une documentation sur RabbitMQ est disponible, ainsi qu'une documentation sur SendGrid.
+Une documentation sur RabbitMQ est disponible.
 
 ## Partie DSI
 
@@ -62,7 +109,9 @@ Très vite, nous avons du fournir une analyse des risques du projet. Le 1er risq
 
 Avec la situation exceptionnelle liée au confinement, nous avons du prendre des décisions afin de pouvoir faire avancer le projet. Slack est devenue obsolète. C'est donc Discord qui à remplacer Slack. En effet, ce logiciel nous permet d'avoir des salons audio pour chaque groupe ainsi qu'une organisation de channel permettant de bien relayer les informations entre les groupes. Nous avons également déplacé le rendu du projet au 11 mai, afin d'accorder du temps à tout les groupes. En effet, suite à des énormes retards, nous avons, en accord avec le client, revu en détail certains points du MVP : le sgbd sera SQLite, graphql est remplacé par RestJSON, la possibilité d'utiliser bucklescript au lieu du ReasonML natif.
 
-Nous avons tenté au maximum de répondre à toute les questions de toute les équipes dès qu'un questionnement, qu'un conflit interne pouvait survenir. 
+A la fin du projet, les différents groupes ont fait face au problèmes des livraisons avec CI/CD sur Travis. Plusieurs solutions ont émergées. Des CI/CD via CircleCI, d'autres sur Git. Il y a eu également un abandon de livraison sur Heroku pour privilégié cleverCloud / AWS. Nous aurions du mieux nous organiser sur ce point afin d'avoir le même système de livraison. Au dernier point du Mardi 6 mai, chaque groupe est entrée en phase de recettage / correction de bug mineur exceptée le groupe 2 qui doit finir l'intégration d'une partie retardé du groupe 4. Au final, chaque groupe à réussis à livrer la version "requalifié" du projet.
+
+Durant tout le projet, Nous avons répondu au maximum  à toute les questions de toute les équipes dès qu'un questionnement, qu'un conflit interne pouvait survenir. Cela à principalement pris forme en message privée sur discord, à des réunions inter-équipe afin de pouvoir clarifier les points flous et les différents questionnements.
 
 ### Documentation
 
