@@ -46,6 +46,8 @@ Nous allons donc vous présenter notre réalisation dans l'ordre suivant :
 - RabbitMQ et la gestion des messages.
 - Sendgrid et les envois d'email.
 - Manipulation du CSV et cron mensuel
+- La livraison 
+- Projection dans la futur
 
 1) RabbitMQ et la gestion des messages.
 
@@ -86,9 +88,15 @@ Nous avons écris la partie qui permet de se connecter aux queues afin de pouvoi
 
 2) Sendgrid et les envois d'email
 
+Pour répondre aux stories, nous avons utilisé une API d'envoi d'email nommée Sendgrid. Avec un simple appel http, il est possible, avec un format JSON correct, d'envoyer des emails, d'avoir un listing des mails envoyées. Le seul inconvéniant de cette API est qu'elle est limité à 100 mails pour jour. A force d'utiliser l'API, nous avons également remarqué que parfois, certains mails envoyé par un mail outlook ne partent pas et sont bloqué par les serveurs outlook. Nous avons utilisée la librairie bs-axios afin de faire un appel http vers l'api sendgrid. Concernant la gestion d'erreurs , elle à aussi été vérifié : 
+-  En cas d'erreur liée au format de JSON, une queue "DLQ" à été crée afin de stocker les messages non traitée car il y a une erreur de JSON, ce qui permet un traitement manuel en cas de soucis. 
+- En cas d'erreur plus classique, le message reste dans sa queue actuelle.
+
+
 
 3) Manipulation du CSV et cron mensuel
 
+4) Livraison
 
 
 ### Documentations
