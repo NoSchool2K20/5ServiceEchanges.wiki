@@ -86,23 +86,97 @@ Voici un format de message JSON valable:
 Chaque groupe devra donc pousser un message de ce format dans les différentes queues mise en place par notre équipe.
 Nous avons écris la partie qui permet de se connecter aux queues afin de pouvoir les dépilés grâce à la librairie bs-amqp-connection-manager. Nous avons également communiqué avec le développeur de cette librairie afin d'avoir des exemples de son api, ce qui nous à permis d'également aiguillé nos camarades vers la documentation que le développeur à mis en place.
 
+Voici un exemple de gestion de la queue ReceiverElevPriv:
+```JS
+// Create a connetion manager
+let connection = Amqp.connect([|amqp_url|], ());
+
+Amqp.AmqpConnectionManager.on(
+  connection,
+  `disconnect(err => Js.Console.error(err)),
+)
+|> ignore;
+
+Amqp.AmqpConnectionManager.on(
+  connection,
+  `connect(_ => Js.Console.info("connected "++queue_name++"!")),
+)
+|> ignore;
+
+// Handle an incomming message.
+let onMessage = (channel, msg: Amqp.Queue.message) => {
+    Js.Console.log("receiver "++queue_name++": got message");
+    let _ = SendMailAMQP.sendMail(msg, channel);    
+  };
+
+// Set up a channel listening for messages in the queue.
+let channelWrapper =
+  Amqp.AmqpConnectionManager.createChannel(
+    connection,
+    {
+      "setup": channel =>
+        // `channel` here is a regular amqplib `ConfirmChannel`.
+        Js.Promise.(
+          all([|
+            Amqp.Channel.assertQueue(channel, queue_name, {"durable": true})
+            |> then_(_ => resolve()),
+            Amqp.Channel.prefetch(channel, 1),
+            Amqp.Channel.consume(channel, queue_name, onMessage(channel)),
+          |])
+          |> then_(_ => resolve())
+        ),
+    },
+  );
+```
+
+
 2) Sendgrid et les envois d'email
 
-Pour répondre aux stories, nous avons utilisé une API d'envoi d'email nommée Sendgrid. Avec un simple appel http, il est possible, avec un format JSON correct, d'envoyer des emails, d'avoir un listing des mails envoyées. Le seul inconvéniant de cette API est qu'elle est limité à 100 mails pour jour. A force d'utiliser l'API, nous avons également remarqué que parfois, certains mails envoyé par un mail outlook ne partent pas et sont bloqué par les serveurs outlook. Nous avons utilisée la librairie bs-axios afin de faire un appel http vers l'api sendgrid. Concernant la gestion d'erreurs , elle à aussi été vérifié : 
+Pour répondre aux stories, nous avons utilisé une API d'envoi d'email nommée Sendgrid. Avec un simple appel http, il est possible, avec un format JSON correct, d'envoyer des emails, d'avoir un listing des mails envoyées. Le JSON proposé par l'api est vraiment un modèle complexe, nous l'avons donc simplifié, il correspond au modèle JSON ci-dessus.Le seul inconvéniant de cette API est qu'elle est limité à 100 mails pour jour. A force d'utiliser l'API, nous avons également remarqué que parfois, certains mails envoyé par un mail outlook ne partent pas et sont bloqué par les serveurs outlook. Nous avons utilisée la librairie bs-axios afin de faire un appel http vers l'api sendgrid. Concernant la gestion d'erreurs , elle à aussi été vérifié : 
 -  En cas d'erreur liée au format de JSON, une queue "DLQ" à été crée afin de stocker les messages non traitée car il y a une erreur de JSON, ce qui permet un traitement manuel en cas de soucis. 
 - En cas d'erreur plus classique, le message reste dans sa queue actuelle.
 
+Voici la fonction qui permet de gérer l'envoi des mails.
 
+```JS
+let sendMail= (message) => {
+
+  let headersDict =
+  Js.Dict.(
+    {
+      let dict = empty();
+      dict->set("Content-type", "application/json");
+      dict->set("Authorization","Bearer MYAPIKEY")
+      dict;
+    }
+  );
+let headers = Axios.Headers.fromDict(headersDict);
+  let _ = Js.Promise.(
+    Axios.postDatac("https://api.sendgrid.com/v3/mail/send",{message}, Axios.makeConfig(~headers, ()))
+    |> then_((response) => resolve(Js.log(response##data)))
+    |> catch((error) => resolve(Js.log(error)))
+  );
+  ();
+}
+external jsonToObjects : Js.Json.t => Js.t({..}) = "%identity";
+```
 
 3) Manipulation du CSV et cron mensuel
 
 4) Livraison
 
+5) Futur de l'application
+
+Avant le rendu , nous avons pensés à quelques features à mettre en place par la suite: 
+- Envoie de mail automatique à la direction en cas de non traitement d'un json reçu en queue
+- Enregistrement des données du CSV sur S3
+- Ajout de tests 
 
 ### Documentations
 
-L'intégralité des documentations technique se trouvent sur le wiki du projet.
-Une documentation sur RabbitMQ est disponible.
+L'intégralité des documentations technique se trouvent sur le wiki du projet Organisation.
+Une documentation sur RabbitMQ est disponible:
+[Documentations](https://github.com/NoSchool2K20/Organisation/wiki/RabbitMQ)
 
 ## Partie DSI
 
@@ -124,7 +198,8 @@ Durant tout le projet, Nous avons répondu au maximum  à toute les questions de
 ### Documentation
 
 L'intégralité des documentations de la DSI se trouvent sur le wiki du projet Organisation disponible au lien suivant : 
-- mettre le lien et détaillé la documentation que l'on met dedans
+[Documentation](https://github.com/NoSchool2K20/Organisation/wiki)
+Ce wiki contient les informations utiles à toute les équipes, le résumé de chaque réunion ainsi que des documentations diverses.
 
 ## Conclusion personnelle
 
