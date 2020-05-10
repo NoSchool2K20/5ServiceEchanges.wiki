@@ -122,7 +122,11 @@ Le code qui permet de [gérer l'envoi des mails via un appel API a un fournisseu
 
 
 #### CSV et cron mensuelle d'envoi de factures
-Déclenché par Cron.re, le traitement d'envoi des factures........................................
+Déclenché par Cron, a l'aide du binding [bs-cron](https://github.com/mikaello/bs-node-cron), le traitement d'envoi des factures produit l'envoi des factures aux clients de la solution
+Le déclenchement de l'envoi est configuré dans le code via une [https://github.com/NoSchool2K20/5ServiceEchanges/blob/f1e3dc0ad60b0cda74765a0cb91ce4919c13c567/src/Index.re#L20](cronstring)
+
+
+........................................
 ** TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO **
 
 
