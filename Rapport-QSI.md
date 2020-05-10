@@ -1,12 +1,17 @@
+
 # Rapport de fin de projet QSI
 
 ## Sommaire
 
-1. [Résumé du projet](#résumé-du-projet)
+1. [Contexte](#contexte)
 2. [Service d’échanges](#service-déchanges)
    1. Gestion de l'équipe
-   2. Réalisation
-   3. Documentations
+   2. [Réalisation](#réalisation)
+   3. [Documentations](#documentations)
+	   1. [RabbitMQ et la gestion des messages](#rabbitmq-et-la-gestion-des-messages)
+	   2. [Sendgrid et les envois d'email](#sendgrid-et-les-envois-demail)
+	   3. [CSV et cron mensuelle d'envoi de factures](#csv-et-cron-mensuelle-denvoi-de-factures)
+	   4. [CI CD](#ci-cd)
 3. [Coordination du programme NoSchool](#coordination-du-programme-noSchool)
    1. Gestion des équipes
    2. Documentations
@@ -16,7 +21,7 @@
    3. Anass
    4. Mathieu
 
-## Résumé du projet
+## Contexte
 La société Not Only a School - NoSchool - est une société nouvellement créée et qui souhaite se positionner
 comme une plateforme de formation qualifiante en informatique à distance. Dans le cadre d'une création d'un MVP pour juin 2020, NoSchool nous à confié un périmètre de son projet.
 Notre périmètre est constitué de deux grandes parties. La 1ère partie est sur l'aspect messagerie du projet. Elle consiste à mettre en place un service d'emailing avec les utilisateurs ainsi qu'une système de facturation. La deuxième partie est la partie DSI. Cette partie consiste à piloter l'intégralité des projets fournis aux différents groupe afin de livrer ce que NoSchool attends de nous.
@@ -49,7 +54,7 @@ Nous allons donc vous présenter notre réalisation dans l'ordre suivant :
 - La livraison 
 - Projection dans la futur
 
-1) RabbitMQ et la gestion des messages.
+#### RabbitMQ et la gestion des messages
 
 RabbitMQ est un message broker, son rôle est de transporter et router les messages depuis les publishers vers les consumers. Le broker utilise les exchanges et bindings pour savoir si il doit délivrer, ou non, le message dans la queue.
 
@@ -105,10 +110,10 @@ Nous avons implémente une **Dead Letter Queue**: une file dédiée au stockage 
 ![RabbitMQQueues](https://zupimages.net/up/20/19/db7k.png)
 
 
+#### Sendgrid et les envois d'email
 
-2) Sendgrid et les envois d'email
-
-Pour répondre aux stories, nous avons utilisé une API d'envoi d'email nommée Sendgrid. Avec un simple appel http, il est possible, avec un format JSON correct, d'envoyer des emails, d'avoir un listing des mails envoyées. Le JSON proposé par l'api est vraiment un modèle complexe, nous l'avons donc simplifié, il correspond au modèle JSON ci-dessus.Le seul inconvéniant de cette API est qu'elle est limité à 100 mails pour jour. A force d'utiliser l'API, nous avons également remarqué que parfois, certains mails envoyé par un mail outlook ne partent pas et sont bloqué par les serveurs outlook. Nous avons utilisée la librairie bs-axios afin de faire un appel http vers l'api sendgrid. Concernant la gestion d'erreurs , elle à aussi été vérifié : 
+![sendgrid Api](https://uiux.s3.amazonaws.com/style-guide/img/sg-twilio-lockup@2x.png)
+Pour répondre aux stories, nous avons utilisé une API d'envoi d'email nommée Sendgrid. Avec un simple appel http, il est possible, avec un format JSON correct, d'envoyer des emails, d'avoir un listing des mails envoyées. Le JSON proposé par l'api est vraiment un modèle complexe, nous l'avons donc simplifié, il correspond au modèle JSON ci-dessus.Le seul inconvéniant de cette API est qu'elle est limité à 100 mails pour jour. A force d'utiliser l'API, nous avons également remarqué que parfois, certains mails envoyé à un mail outlook ne partent pas et sont bloqué par les serveurs outlook. Nous avons utilisée la librairie [bs-axios](https://github.com/meafmira/bs-axios) afin de faire un appel http vers l'api sendgrid. Concernant la gestion d'erreurs , elle à aussi été vérifié : 
 -  En cas d'erreur liée au format de JSON, une queue "DLQ" à été crée afin de stocker les messages non traitée car il y a une erreur de JSON, ce qui permet un traitement manuel en cas de soucis. 
 - En cas d'erreur plus classique, le message reste dans sa queue actuelle.
 
@@ -116,12 +121,12 @@ Le code qui permet de [gérer l'envoi des mails via un appel API a un fournisseu
 
 
 
-3) Manipulation du CSV et cron mensuel
+#### CSV et cron mensuelle d'envoi de factures
 Déclenché par Cron.re, le traitement d'envoi des factures........................................
 ** TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO **
 
 
-4) Livraison
+#### CI CD
 
 D'abord envisagé sur Heroku du fait de l'utilisation déjà réalisé de ce service en ligne, nous avons rencontré des difficultés pour compiler et lancer notre code. 
 
