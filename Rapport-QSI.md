@@ -99,6 +99,11 @@ L'implementation de cette librairie n’était pas évidente, nous avons sollici
 
 L'implementation de la [consommation d'une file ReceiverElevPriv](https://github.com/NoSchool2K20/5ServiceEchanges/blob/master/src/ReceiverElevPriv.re):
 
+Lors des recettes applicatives avec les fournisseurs de messages, nous avons constaté le blocage des messages dans les files. En effet, nous avons implementé l'acquitement du message si et seulement si le mail a été envoyé. Dans le cas contraire le message était remis en file et provoquait une loop infinie empechant le traitement des autres messages.
+
+Nous avons implémente une **Dead Letter Queue**: une file dédiée au stockage des messages non conformes. Si l'envoi du mail ne peut aboutir, alors le message est stocké dans une file en vue d'un traitement de reprise ultérieur par un administrateur. On pourra ajouter la génération d'un mail de notification pour aviser le support de l'application qu'un message n'a pas pu être émis.
+![RabbitMQQueues](https://zupimages.net/up/20/19/db7k.png)
+
 
 
 2) Sendgrid et les envois d'email
@@ -118,16 +123,27 @@ Déclenché par Cron.re, le traitement d'envoi des factures.....................
 
 4) Livraison
 
-D'abord envisagé sur Heroku du fait de l'utilisation déjà réalisé de ce service en ligne, nous avons rencontré des difficultés pour compiler et lancer notre code. L'utilisation de CleverCloud comme hébergeur s'est avéré d'une simplicité déconcertante. Le respect des quelques éxigences de code nous ont permis de déployer efficacement notre [livrable](https://noschool5prd.cleverapps.io/). Restait a couvrir les aspects CI.
-TravisCI propose nativement les interactions avec Heroku, mais pas avec CleverCloud. Nous avons donc implémenté la CI travis en déclenchant [un Script shell](https://github.com/NoSchool2K20/5ServiceEchanges/blob/master/.travis/push.sh) après le build qui push le code via commit sur le PAAS NodeJS Clevercloud. 
+D'abord envisagé sur Heroku du fait de l'utilisation déjà réalisé de ce service en ligne, nous avons rencontré des difficultés pour compiler et lancer notre code. 
 
-Notre CI travis est visible [ici](https://travis-ci.com/github/NoSchool2K20/5ServiceEchanges)
+
+![CleverCloud](https://intia.fr/app/uploads/2019/07/clever-cloud-logo.png =200x)    ![NodeJs Container](https://static-assets.cellar.services.clever-cloud.com/logos/nodejs.svg =70x)
+L'utilisation de CleverCloud comme hébergeur s'est avéré d'une simplicité déconcertante. Notre choix c'est porté sur une instance d'application Node a git local. Le respect des quelques exigences de code nous ont permis de déployer efficacement notre [livrable](https://noschool5prd.cleverapps.io/). Restait a couvrir les aspects CI.
+![enter image description here](https://zupimages.net/up/20/19/qofv.png)
+
+![travis logo](https://docs.travis-ci.com/images/TravisCI-Full-Color.png =200x)
+TravisCI propose nativement les interactions avec Heroku, mais pas avec CleverCloud. Nous avons donc implémenté la CI travis en déclenchant [un Script shell](https://github.com/NoSchool2K20/5ServiceEchanges/blob/master/.travis/push.sh) après le build qui push le code via commit sur le PAAS NodeJS Clevercloud. 
+![travisCI](https://zupimages.net/up/20/19/unny.png)
+
+Des difficultées a faire fonctionner la CI travis Shell nous avaient fait tester une CI Circle Ci sur les conseils de l'équipe Forum. Cette CI est elle aussi fonctionnelle et nous permet d'avoir une CI travis pour toutes les branches et la Ci CircleCI dédié a la branche Master
+[CI Travis CI Multibranche Pipiline](https://travis-ci.com/github/NoSchool2K20/5ServiceEchanges)
+[CI Circle CI branche Master](https://app.circleci.com/pipelines/github/NoSchool2K20/5ServiceEchanges)
 
 5) Futur de l'application
 
-Avant le rendu , nous avons pensés à quelques features à mettre en place par la suite: 
+Quelques features à mettre en place par la suite
+- Variables d'environnement pour l'api key sendgrid et les conf rabbitMQ
 - Envoie de mail automatique au support de l'application lorsqu'un message erroné est reçu
-- Enregistrement des données du CSV sur un bucket 
+- Enregistrement des données du CSV sur un filebucket 
 - Ajout de tests 
 
 ### Documentations
