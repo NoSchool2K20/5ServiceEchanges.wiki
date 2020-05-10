@@ -130,8 +130,8 @@ D'abord envisagé sur Heroku du fait de l'utilisation déjà réalisé de ce ser
   
 L'utilisation de CleverCloud comme hébergeur s'est avéré d'une simplicité déconcertante. Notre choix s'est porté sur une instance d'application Node a git local. Le respect des quelques exigences de code nous ont permis de déployer efficacement notre [livrable](https://noschool5prd.cleverapps.io/). Restait a couvrir les aspects CI.
 ![cleverPanel](https://zupimages.net/up/20/19/qofv.png)
+<img src="https://docs.travis-ci.com/images/TravisCI-Full-Color.png" alt="Travis" width="200"/>
 
-![travis logo](https://docs.travis-ci.com/images/TravisCI-Full-Color.png =200x)
 TravisCI propose nativement les interactions avec Heroku, mais pas avec CleverCloud. Nous avons donc implémenté la CI travis en déclenchant [un Script shell](https://github.com/NoSchool2K20/5ServiceEchanges/blob/master/.travis/push.sh) après le build qui push le code via commit sur le PAAS NodeJS Clevercloud. 
 ![travisCI](https://zupimages.net/up/20/19/unny.png)
 
