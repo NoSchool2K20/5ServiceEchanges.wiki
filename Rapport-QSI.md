@@ -118,17 +118,17 @@ Le code qui permet de [gérer l'envoi des mails via un appel API a un fournisseu
 
 3) Manipulation du CSV et cron mensuel
 Déclenché par Cron.re, le traitement d'envoi des factures........................................
-**TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO **
+** TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO **
 
 
 4) Livraison
 
 D'abord envisagé sur Heroku du fait de l'utilisation déjà réalisé de ce service en ligne, nous avons rencontré des difficultés pour compiler et lancer notre code. 
 
-
-![CleverCloud](https://intia.fr/app/uploads/2019/07/clever-cloud-logo.png =200x)    
-![NodeJs Container](https://static-assets.cellar.services.clever-cloud.com/logos/nodejs.svg =70x)
-L'utilisation de CleverCloud comme hébergeur s'est avéré d'une simplicité déconcertante. Notre choix c'est porté sur une instance d'application Node a git local. Le respect des quelques exigences de code nous ont permis de déployer efficacement notre [livrable](https://noschool5prd.cleverapps.io/). Restait a couvrir les aspects CI.
+<img src="https://intia.fr/app/uploads/2019/07/clever-cloud-logo.png" alt="CleverCloud" width="200"/>
+<img src="https://static-assets.cellar.services.clever-cloud.com/logos/nodejs.svg" alt="NodeJS Container" width="70"/>
+  
+L'utilisation de CleverCloud comme hébergeur s'est avéré d'une simplicité déconcertante. Notre choix s'est porté sur une instance d'application Node a git local. Le respect des quelques exigences de code nous ont permis de déployer efficacement notre [livrable](https://noschool5prd.cleverapps.io/). Restait a couvrir les aspects CI.
 ![cleverPanel](https://zupimages.net/up/20/19/qofv.png)
 
 ![travis logo](https://docs.travis-ci.com/images/TravisCI-Full-Color.png =200x)
