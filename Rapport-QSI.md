@@ -1,4 +1,3 @@
-
 # Rapport de fin de projet QSI
 
 ## Sommaire
@@ -7,11 +6,12 @@
 2. [Service d’échanges](#service-déchanges)
    1. Gestion de l'équipe
    2. [Réalisation](#réalisation)
-   3. [Documentations](#documentations)
 	   1. [RabbitMQ et la gestion des messages](#rabbitmq-et-la-gestion-des-messages)
 	   2. [Sendgrid et les envois d'email](#sendgrid-et-les-envois-demail)
 	   3. [CSV et cron mensuelle d'envoi de factures](#csv-et-cron-mensuelle-denvoi-de-factures)
 	   4. [CI CD](#ci-cd)
+	   5. [Futur de l'application](#futur-de-lapplication)
+   3. [Documentations](#documentations)
 3. [Coordination du programme NoSchool](#coordination-du-programme-noSchool)
    1. Gestion des équipes
    2. Documentations
@@ -144,7 +144,7 @@ Des difficultées a faire fonctionner la CI travis Shell nous avaient fait teste
 [CI Travis CI Multibranche Pipiline](https://travis-ci.com/github/NoSchool2K20/5ServiceEchanges)
 [CI Circle CI branche Master](https://app.circleci.com/pipelines/github/NoSchool2K20/5ServiceEchanges)
 
-5) Futur de l'application
+#### Futur de l'application
 
 Quelques features à mettre en place par la suite
 - Variables d'environnement pour l'api key sendgrid et les conf rabbitMQ
