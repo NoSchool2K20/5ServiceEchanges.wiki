@@ -55,79 +55,50 @@ RabbitMQ est un message broker, son rôle est de transporter et router les messa
 
 Voici le fonctionnement global du broker :
 
-Le publisher va envoyer un message dans un exchange qui va, en fonction du binding, router le message vers la ou les queues. Ensuite un consumer va consommer les messages.
+Le publisher va envoyer un message dans un exchanger qui va, en fonction du binding, router le message vers la ou les queues. Ensuite un consumer va consommer les messages.
 
-L'équipe à donc installé rabbitMQ et donner les accès à tout les équipes afin de pouvoir vérifier leurs corrects utilisation de RabbitMQ dans leurs projets. 
-Nous avons également travaillé sur le modèle attendu dans les messages afin que tout le monde est le même format. Ce format à été principalement influencé par les attendus Sendgrid.
+L'équipe à configuré rabbitMQ sur une instance SAAS [cloudamqp.com](https://crow.rmq.cloudamqp.com/). 
+Un [schéma et des consignes préconisant les usages](https://github.com/NoSchool2K20/Organisation/wiki/RabbitMQ) a été mis en ligne a destination des équipes clientes de cette solution.
+Des habilitations ont été données aux équipes leur permettant l'utilisation de RabbitMQ dans leurs projets. 
+Pour standardiser les échanges, la structure JSON attendu dans les messages a été prescrite afin que tout le monde ait le même format. 
+
 Voici un format de message JSON valable:
-```
+```javascript
 {
-  "personalizations": [
-    {
-      "to": [
+    "personalizations": 
+    [        
         {
-          "email": "alexis.bels@hotmail.fr",
-          "name": "Alexis Bels"
+            "to": 
+            [                
+                {
+                    "email": "john.doe@noschool2k20.fr",
+                    "name": "John Doe"
+                }
+            ],
+            "subject": "Subject Sample"
         }
-      ],
-      "subject": "Beau Sujet"
-    }
-  ],
-  "from": {
-    "email": "alexis.bels@outlook.fr",
-    "name": "Alexis Belss"
-  },
-  "content": [{
-    "type": "text/plain",
-    "value": "corps du mail..."
-  }]
+    ],
+    "from": 
+    {
+        "email": "admin@noschool2k20.fr",
+        "name": "NoReply NoSchool 2K20"
+    },
+    "content": 
+    [        
+        {
+            "type": "text/plain",
+            "value": "mail content..."
+        }
+    ]
 }
 ```
-Chaque groupe devra donc pousser un message de ce format dans les différentes queues mise en place par notre équipe.
-Nous avons écris la partie qui permet de se connecter aux queues afin de pouvoir les dépilés grâce à la librairie bs-amqp-connection-manager. Nous avons également communiqué avec le développeur de cette librairie afin d'avoir des exemples de son api, ce qui nous à permis d'également aiguillé nos camarades vers la documentation que le développeur à mis en place.
+Chaque prestataire a la responsabilité de pousser un message de ce format dans les différentes queues mise a disposition par la DSI.
 
-Voici un exemple de gestion de la queue ReceiverElevPriv:
-```JS
-// Create a connetion manager
-let connection = Amqp.connect([|amqp_url|], ());
+la librairie [bs-amqp-connection-manager](https://github.com/amsross/bs-amqp-connection-manager) nous a permis d'interconnecter le code ReasonMl en protocole AMQP. 
+L'implementation de cette librairie n’était pas évidente, nous avons sollicité le développeur de cette librairie afin d'avoir des exemples de son api, ce qui nous à permis d'également aiguiller nos camarades vers la [documentation que le développeur à mis en place](https://github.com/amsross/bs-amqp-connection-manager/issues/2).
 
-Amqp.AmqpConnectionManager.on(
-  connection,
-  `disconnect(err => Js.Console.error(err)),
-)
-|> ignore;
+L'implementation de la consommation d'une file [ReceiverElevPriv](https://github.com/NoSchool2K20/5ServiceEchanges/blob/master/src/ReceiverElevPriv.re):
 
-Amqp.AmqpConnectionManager.on(
-  connection,
-  `connect(_ => Js.Console.info("connected "++queue_name++"!")),
-)
-|> ignore;
-
-// Handle an incomming message.
-let onMessage = (channel, msg: Amqp.Queue.message) => {
-    Js.Console.log("receiver "++queue_name++": got message");
-    let _ = SendMailAMQP.sendMail(msg, channel);    
-  };
-
-// Set up a channel listening for messages in the queue.
-let channelWrapper =
-  Amqp.AmqpConnectionManager.createChannel(
-    connection,
-    {
-      "setup": channel =>
-        // `channel` here is a regular amqplib `ConfirmChannel`.
-        Js.Promise.(
-          all([|
-            Amqp.Channel.assertQueue(channel, queue_name, {"durable": true})
-            |> then_(_ => resolve()),
-            Amqp.Channel.prefetch(channel, 1),
-            Amqp.Channel.consume(channel, queue_name, onMessage(channel)),
-          |])
-          |> then_(_ => resolve())
-        ),
-    },
-  );
-```
 
 
 2) Sendgrid et les envois d'email
