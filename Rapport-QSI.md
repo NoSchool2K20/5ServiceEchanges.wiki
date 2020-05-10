@@ -3,14 +3,14 @@
 ## Sommaire
 
 1. [Résumé du projet](#résumé-du-projet)
-2. Partie Messagerie
+2. [Service d’échanges](#service-d-échanges)
    1. Gestion de l'équipe
    2. Réalisation
    3. Documentations
-3. Partie DSI
+3. [Coordination du programme NoSchool](#coordination-du-programme-noSchool)
    1. Gestion des équipes
    2. Documentations
-4. Conclusion personelle
+4. [Conclusions personnelles](#conclusions-personnelles)
    1. Alexis
    2. Edouard
    3. Anass
@@ -21,7 +21,7 @@ La société Not Only a School - NoSchool - est une société nouvellement cré�
 comme une plateforme de formation qualifiante en informatique à distance. Dans le cadre d'une création d'un MVP pour juin 2020, NoSchool nous à confié un périmètre de son projet.
 Notre périmètre est constitué de deux grandes parties. La 1ère partie est sur l'aspect messagerie du projet. Elle consiste à mettre en place un service d'emailing avec les utilisateurs ainsi qu'une système de facturation. La deuxième partie est la partie DSI. Cette partie consiste à piloter l'intégralité des projets fournis aux différents groupe afin de livrer ce que NoSchool attends de nous.
 
-## Partie Messagerie
+## Service d’échanges
 Ce projet consiste à déployer un serveur node qui écoute sur des channels RabbitMq afin de pouvoir envoyer des emails grâce à l'api Sendgrid.
 Voici un rappel des Users stories qui ont été fourni dans la documentation de NoSchool:
 - Story 1 : En tant que « système », je veux envoyer les factures par email le 1 er de chaque mois pour les étudiants facturables sur le mois précédent.
@@ -152,7 +152,7 @@ L'intégralité des documentations technique se trouvent sur le wiki du projet O
 Une documentation sur RabbitMQ est disponible:
 [Documentations](https://github.com/NoSchool2K20/Organisation/wiki/RabbitMQ)
 
-## Coordination du programme NoSchool.
+## Coordination du programme NoSchool
 
 Cette partie concerne notre rôle de DSI. Pour bien s'organiser, deux personnes de notre groupe ont plus particulièrement travaillé la coordination du projet NoSchool. Mathieu (Architecte)  et Alexis (Chef de Projet)
 
@@ -184,8 +184,7 @@ Durant tout le projet, Nous avons répondu au maximum  à toute les questions de
 
 
 
-## Conclusion personnelle
-
+## Conclusions personnelles
 ### Alexis
 
 En charge de la partie DSI et d'une partie sur l'envoi de mail, j'ai essayé de travailler un maximum sur la partie DSI. En effet, l'envoi de mail étant une partie plutôt simple une fois ReasonML/bucklescript pris en main, il ne restait plus qu'a coordonnér les équipes. J'ai donc contribué longuement au projet par l'animation des réunions, l'organisation discord, les publications des rapports de réunions, et les différents contacts que les autres équipes ont pris avec moi pour des prises de décisions/questionnement. Le point le plus intéressant est le fait que notre position centrale nous oblige à connaître sur le bout des doigts les objectifs de chaque projet. C'est une expérience intéressante.
