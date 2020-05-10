@@ -3,7 +3,7 @@
 ## Sommaire
 
 1. [Résumé du projet](#résumé-du-projet)
-2. [Service d’échanges](#service-d-échanges)
+2. [Service d’échanges](#service-déchanges)
    1. Gestion de l'équipe
    2. Réalisation
    3. Documentations
