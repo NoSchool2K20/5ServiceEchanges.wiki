@@ -97,7 +97,7 @@ Chaque prestataire a la responsabilité de pousser un message de ce format dans 
 la librairie [bs-amqp-connection-manager](https://github.com/amsross/bs-amqp-connection-manager) nous a permis d'interconnecter le code ReasonMl en protocole AMQP. 
 L'implementation de cette librairie n’était pas évidente, nous avons sollicité le développeur de cette librairie afin d'avoir des exemples de son api, ce qui nous à permis d'également aiguiller nos camarades vers la [documentation que le développeur à mis en place](https://github.com/amsross/bs-amqp-connection-manager/issues/2).
 
-L'implementation de la consommation d'une file [ReceiverElevPriv](https://github.com/NoSchool2K20/5ServiceEchanges/blob/master/src/ReceiverElevPriv.re):
+L'implementation de la [consommation d'une file ReceiverElevPriv](https://github.com/NoSchool2K20/5ServiceEchanges/blob/master/src/ReceiverElevPriv.re):
 
 
 
@@ -107,40 +107,27 @@ Pour répondre aux stories, nous avons utilisé une API d'envoi d'email nommée 
 -  En cas d'erreur liée au format de JSON, une queue "DLQ" à été crée afin de stocker les messages non traitée car il y a une erreur de JSON, ce qui permet un traitement manuel en cas de soucis. 
 - En cas d'erreur plus classique, le message reste dans sa queue actuelle.
 
-Voici la fonction qui permet de gérer l'envoi des mails.
+Le code qui permet de [gérer l'envoi des mails via un appel API a un fournisseur SAAS de mailing](https://github.com/NoSchool2K20/5ServiceEchanges/blob/master/src/SendMailAMQP.re)
 
-```JS
-let sendMail= (message) => {
 
-  let headersDict =
-  Js.Dict.(
-    {
-      let dict = empty();
-      dict->set("Content-type", "application/json");
-      dict->set("Authorization","Bearer MYAPIKEY")
-      dict;
-    }
-  );
-let headers = Axios.Headers.fromDict(headersDict);
-  let _ = Js.Promise.(
-    Axios.postDatac("https://api.sendgrid.com/v3/mail/send",{message}, Axios.makeConfig(~headers, ()))
-    |> then_((response) => resolve(Js.log(response##data)))
-    |> catch((error) => resolve(Js.log(error)))
-  );
-  ();
-}
-external jsonToObjects : Js.Json.t => Js.t({..}) = "%identity";
-```
 
 3) Manipulation du CSV et cron mensuel
+Déclenché par Cron.re, le traitement d'envoi des factures........................................
+**TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO **
+
 
 4) Livraison
+
+D'abord envisagé sur Heroku du fait de l'utilisation déjà réalisé de ce service en ligne, nous avons rencontré des difficultés pour compiler et lancer notre code. L'utilisation de CleverCloud comme hébergeur s'est avéré d'une simplicité déconcertante. Le respect des quelques éxigences de code nous ont permis de déployer efficacement notre [livrable](https://noschool5prd.cleverapps.io/). Restait a couvrir les aspects CI.
+TravisCI propose nativement les interactions avec Heroku, mais pas avec CleverCloud. Nous avons donc implémenté la CI travis en déclenchant [un Script shell](https://github.com/NoSchool2K20/5ServiceEchanges/blob/master/.travis/push.sh) après le build qui push le code via commit sur le PAAS NodeJS Clevercloud. 
+
+Notre CI travis est visible [ici](https://travis-ci.com/github/NoSchool2K20/5ServiceEchanges)
 
 5) Futur de l'application
 
 Avant le rendu , nous avons pensés à quelques features à mettre en place par la suite: 
-- Envoie de mail automatique à la direction en cas de non traitement d'un json reçu en queue
-- Enregistrement des données du CSV sur S3
+- Envoie de mail automatique au support de l'application lorsqu'un message erroné est reçu
+- Enregistrement des données du CSV sur un bucket 
 - Ajout de tests 
 
 ### Documentations
@@ -149,37 +136,48 @@ L'intégralité des documentations technique se trouvent sur le wiki du projet O
 Une documentation sur RabbitMQ est disponible:
 [Documentations](https://github.com/NoSchool2K20/Organisation/wiki/RabbitMQ)
 
-## Partie DSI
+## Coordination du programme NoSchool.
 
-Cette partie concerne notre rôle de DSI. Pour bien s'organiser, nous avons décidé d’élire 2 personnes de notre groupe qui sont responsables de la communication pour le projet. Il s'agit de Mathieu et d'Alexis.
+Cette partie concerne notre rôle de DSI. Pour bien s'organiser, deux personnes de notre groupe ont plus particulièrement travaillé la coordination du projet NoSchool. Mathieu (Architecte)  et Alexis (Chef de Projet)
 
 ### Gestion des équipes
 
-Nous avons mis en place une organisation dans les différents groupes pour simplifier la communication. Dans chaque groupe il y a donc un représentant qui se joint à chaque réunion de groupe qu'on à mis en place. Celle-ci prends place le mardi après-midi. Afin de pouvoir communiquer plus facilement, nous avions mis en place un slack. De plus, nous avons créer une organisation git afin de pouvoir rassembler le code de chaque groupe, afin de simplifier les accès à tous les codes et les documentations.
+Nous avons mis en place une organisation dans les différents groupes pour simplifier la communication. Dans chaque groupe il y a donc un représentant qui se joint à chaque réunion de groupe qu'on à mis en place. Celle-ci prends place le mardi après-midi. 
+Afin de pouvoir collaborer plus facilement: 
+
+ - Un canal d'échange partagé 
+ - Une organisation **Git** afin de pouvoir rassembler le code de chaque groupe, afin de simplifier les accès à tous les codes et les documentations.
 
 Très vite, nous avons du fournir une analyse des risques du projet. Le 1er risque exprimé est la montée en compétence sur plusieurs domaines pour chaque groupe. ReasonML, RabbitMQ, Travis, Irmin. Le 2nd risque est le retard qui risque d'arriver liée au manque de temps des différentes équipes. Enfin un risque pour notre équipe est la répartition du temps DSI/Projet.
 
-
-Avec la situation exceptionnelle liée au confinement, nous avons du prendre des décisions afin de pouvoir faire avancer le projet. Slack est devenue obsolète. C'est donc Discord qui à remplacer Slack. En effet, ce logiciel nous permet d'avoir des salons audio pour chaque groupe ainsi qu'une organisation de channel permettant de bien relayer les informations entre les groupes. Nous avons également déplacé le rendu du projet au 11 mai, afin d'accorder du temps à tout les groupes. En effet, suite à des énormes retards, nous avons, en accord avec le client, revu en détail certains points du MVP : le sgbd sera SQLite, graphql est remplacé par RestJSON, la possibilité d'utiliser bucklescript au lieu du ReasonML natif.
-
-A la fin du projet, les différents groupes ont fait face au problèmes des livraisons avec CI/CD sur Travis. Plusieurs solutions ont émergées. Des CI/CD via CircleCI, d'autres sur Git. Il y a eu également un abandon de livraison sur Heroku pour privilégié cleverCloud / AWS. Nous aurions du mieux nous organiser sur ce point afin d'avoir le même système de livraison. Au dernier point du Mardi 6 mai, chaque groupe est entrée en phase de recettage / correction de bug mineur exceptée le groupe 2 qui doit finir l'intégration d'une partie retardé du groupe 4. Au final, chaque groupe à réussis à livrer la version "requalifié" du projet.
-
-Durant tout le projet, Nous avons répondu au maximum  à toute les questions de toute les équipes dès qu'un questionnement, qu'un conflit interne pouvait survenir. Cela à principalement pris forme en message privée sur discord, à des réunions inter-équipe afin de pouvoir clarifier les points flous et les différents questionnements.
-
 ### Documentation
-
+Notre position centrale nous a obligé a livrer très vite des préconisations d’implémentations a partager largement avec les prestataires pour que tous les acteurs disposent des entrants nécessaires.
 L'intégralité des documentations de la DSI se trouvent sur le wiki du projet Organisation disponible au lien suivant : 
 [Documentation](https://github.com/NoSchool2K20/Organisation/wiki)
 Ce wiki contient les informations utiles à toute les équipes, le résumé de chaque réunion ainsi que des documentations diverses.
+
+### Plan d'action COVID19
+
+Avec la situation exceptionnelle liée au confinement, nous avons du prendre des décisions afin de pouvoir faire avancer le projet. Slack est devenue obsolète faute de salons audio. C'est donc Discord qui l'a remplacé. En effet, ce logiciel nous permet d'avoir des salons audio pour chaque groupe ainsi qu'une organisation de channel permettant de bien relayer les informations entre les groupes. Nous avons également déplacé le rendu du projet au 11 mai, afin d'accorder du temps à tous les groupes. En effet, suite à des énormes retards, nous avons, en accord avec le client, revu en détail certains points du MVP : le sgbd sera SQLite, graphql est remplacé par RestJSON, la possibilité d'utiliser bucklescript au lieu du ReasonML natif.
+
+#### Focus fin de cycle
+A la fin du projet, les différents groupes ont fait face a des problèmes de livraison CI/CD. Plusieurs solutions ont émergées. Des CI/CD via CircleCI, d'autres sur Git. Il y a eu également un abandon de livraison sur Heroku pour privilégier CleverCloud / AWS. Au dernier point du Mardi 6 mai, chaque groupe est entré en phase de recette / correction de bug mineur exceptée le groupe 2 qui doit finir l'intégration d'une partie retardé du groupe 4. Au final, chaque groupe à réussis à livrer la version "requalifié" du projet.
+
+Durant tout le projet, Nous avons répondu au maximum  à toute les questions de toute les équipes dès qu'un questionnement, qu'un conflit interne pouvait survenir. Cela à principalement pris forme en message privée sur discord, à des réunions inter-équipe afin de pouvoir clarifier les points flous et les différents questionnements.
+
+
+
 
 ## Conclusion personnelle
 
 ### Alexis
 
-En charge de la partie DSI et d'une partie sur l'envoi de mail, j'ai essayé de travailler un maximum sur la partie DSI. En effet, l'envoi de mail étant une partie plutôt simple une fois ReasonML/bucklescript pris en main, il ne restait plus qu'a coordonnée les équipes. J'ai donc contribué longuement au projet par l'animation des réunions, l'organisation discord, les publications des rapports de réunions, et les différents contacts que les autres équipes ont pris avec moi pour des prises de décisions/questionnement. Le point le plus intéressant est le fait que notre position nous oblige à connaître sur le bout des doigts les objectifs de chaque projet. C'est une expérience intéressante.
+En charge de la partie DSI et d'une partie sur l'envoi de mail, j'ai essayé de travailler un maximum sur la partie DSI. En effet, l'envoi de mail étant une partie plutôt simple une fois ReasonML/bucklescript pris en main, il ne restait plus qu'a coordonnér les équipes. J'ai donc contribué longuement au projet par l'animation des réunions, l'organisation discord, les publications des rapports de réunions, et les différents contacts que les autres équipes ont pris avec moi pour des prises de décisions/questionnement. Le point le plus intéressant est le fait que notre position centrale nous oblige à connaître sur le bout des doigts les objectifs de chaque projet. C'est une expérience intéressante.
 
 ### Edouard
 
 ### Anass
 
 ### Mathieu
+Architecte, DevOps
+Un projet ou la remise en question a été nécessaire! Assurément, l'apprentissage de **ReasonMl** a été une difficulté a affronter. Notre rôle de DSI, a un temps, mis de coté la nécessite d'affronter de face les aspects code du projet. En effet, notre position centrale nous a obligé a livrer très vite des préconisations d’implémentations a partager largement avec les prestataires pour que tous les acteurs disposent des entrants nécessaires et suffisants a la réalisation de leur prestation et de façon a ce que la DSI garde un contrôle sur les exigences et assure une bonne cohérence d u produit fini. J'avais deja de bonnes connaissances en messaging mais sur un produit propriétaire IBM. J'ai pu découvrir le protocole **AMQP** de rabbitMQ et c'est profitable(j’espère pouvoir le réutiliser à l'avenir). Les choix d’implémentation que j'ai préconisé me semblent aujourd'hui répondre au besoins actuels du projet. La partie développement de notre projet a été là encore guidée par le protocole amqp, puisque le cœur de notre brique et l'utilisation des messages déposés dans les files. On a bénéficié d'un développeur réactif qui nous a accompagné dans l’implémentation de sa librairie, ouf, merci la communauté Open Source! Enfin, la mise en place de la partie CI a été l'occasion de découvrir autre chose que Jenkins. Encore une fois, les outils du marché sont exceptionnels et simplifient vraiment la tache aux développeurs ( encore quelque chose de réutilisable!) j’étais convaincu par le PAAS, je le suis encore plus. Donc, en résumé, ce projet de SI m'a ouvert a des technos que je ne connaissais pas, m'a forcé a changer mes habitudes et c'est **un bilan très positif** !!
