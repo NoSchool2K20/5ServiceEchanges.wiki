@@ -126,9 +126,10 @@ Déclenché par Cron.re, le traitement d'envoi des factures.....................
 D'abord envisagé sur Heroku du fait de l'utilisation déjà réalisé de ce service en ligne, nous avons rencontré des difficultés pour compiler et lancer notre code. 
 
 
-![CleverCloud](https://intia.fr/app/uploads/2019/07/clever-cloud-logo.png =200x)    ![NodeJs Container](https://static-assets.cellar.services.clever-cloud.com/logos/nodejs.svg =70x)
+![CleverCloud](https://intia.fr/app/uploads/2019/07/clever-cloud-logo.png =200x)    
+![NodeJs Container](https://static-assets.cellar.services.clever-cloud.com/logos/nodejs.svg =70x)
 L'utilisation de CleverCloud comme hébergeur s'est avéré d'une simplicité déconcertante. Notre choix c'est porté sur une instance d'application Node a git local. Le respect des quelques exigences de code nous ont permis de déployer efficacement notre [livrable](https://noschool5prd.cleverapps.io/). Restait a couvrir les aspects CI.
-![enter image description here](https://zupimages.net/up/20/19/qofv.png)
+![cleverPanel](https://zupimages.net/up/20/19/qofv.png)
 
 ![travis logo](https://docs.travis-ci.com/images/TravisCI-Full-Color.png =200x)
 TravisCI propose nativement les interactions avec Heroku, mais pas avec CleverCloud. Nous avons donc implémenté la CI travis en déclenchant [un Script shell](https://github.com/NoSchool2K20/5ServiceEchanges/blob/master/.travis/push.sh) après le build qui push le code via commit sur le PAAS NodeJS Clevercloud. 
