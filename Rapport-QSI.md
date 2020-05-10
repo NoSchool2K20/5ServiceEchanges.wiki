@@ -2,7 +2,7 @@
 
 ## Sommaire
 
-1. [Résumé du projet](##resume-du-projet)
+1. [Résumé du projet](#résumé-du-projet)
 2. Partie Messagerie
    1. Gestion de l'équipe
    2. Réalisation
