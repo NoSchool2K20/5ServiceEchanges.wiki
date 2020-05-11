@@ -138,16 +138,7 @@ let job =
   );
 ```
 
-TODO 
 CRONJOB de mise a blanc du fichier invoices.csv
-
-// Firing every second, printing 'Just doing my job'
-start(job);
-
-
-........................................
-** TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO **
-
 
 #### CI CD
 
@@ -222,6 +213,7 @@ En charge de la partie DSI et d'une partie sur l'envoi de mail, j'ai essayé de 
 Ce projet a été l'occasion de découvrir un nouveau langage, et le fonctionnement d'un projet à l'échelle d'une classe entière. Le rôle de DSI n'a au final pas tant impacté les développements en raison de la répartition des tâches. Il reste quelque points à éclaircir sur le lien entre le projet et le sujet du cours, et le choix de la technologie.
 
 ### Anass
+Ce projet m'a permis d'avoir une vision globale sur lancement d'un projet de mettre en pratique les connaissances acquises au cours de notre formation, ainsi d'apprendre des nouvelles approche sur un nouveau langagage, Globalement ce fut une très bonne exprérience, et je suis très fier de ce que nous avons accompli.
 
 ### Mathieu 
 Un projet ou la remise en question a été nécessaire! Assurément, l'apprentissage de **ReasonMl** a été une difficulté a affronter. Notre rôle de DSI, a un temps, mis de coté la nécessite d'affronter de face les aspects code du projet. En effet, notre position centrale nous a obligé a livrer très vite des préconisations d’implémentations a partager largement avec les prestataires pour que tous les acteurs disposent des entrants nécessaires et suffisants a la réalisation de leur prestation et de façon a ce que la DSI garde un contrôle sur les exigences et assure une bonne cohérence d u produit fini. J'avais deja de bonnes connaissances en messaging mais sur un produit propriétaire IBM. J'ai pu découvrir le protocole **AMQP** de rabbitMQ et c'est profitable(j’espère pouvoir le réutiliser à l'avenir). Les choix d’implémentation que j'ai préconisé me semblent aujourd'hui répondre au besoins actuels du projet. La partie développement de notre projet a été là encore guidée par le protocole amqp, puisque le cœur de notre brique et l'utilisation des messages déposés dans les files. On a bénéficié d'un développeur réactif qui nous a accompagné dans l’implémentation de sa librairie, ouf, merci la communauté Open Source! Enfin, la mise en place de la partie CI a été l'occasion de découvrir autre chose que Jenkins. Encore une fois, les outils du marché sont exceptionnels et simplifient vraiment la tache aux développeurs ( encore quelque chose de réutilisable!) j’étais convaincu par le PAAS, je le suis encore plus. Donc, en résumé, ce projet de SI m'a ouvert a des technos que je ne connaissais pas, m'a forcé a changer mes habitudes, a réaliser que la conversion vers d'autres technos n'etait pas insurmontable et c'est **un bilan très positif** !!
