@@ -219,6 +219,7 @@ Durant tout le projet, Nous avons répondu au maximum  à toute les questions de
 En charge de la partie DSI et d'une partie sur l'envoi de mail, j'ai essayé de travailler un maximum sur la partie DSI. En effet, l'envoi de mail étant une partie plutôt simple une fois ReasonML/bucklescript pris en main, il ne restait plus qu'a coordonnér les équipes. J'ai donc contribué longuement au projet par l'animation des réunions, l'organisation discord, les publications des rapports de réunions, et les différents contacts que les autres équipes ont pris avec moi pour des prises de décisions/questionnement. Le point le plus intéressant est le fait que notre position centrale nous oblige à connaître sur le bout des doigts les objectifs de chaque projet. C'est une expérience intéressante.
 
 ### Edouard
+Ce projet a été l'occasion de découvrir un nouveau langage, et le fonctionnement d'un projet à l'échelle d'une classe entière. Le rôle de DSI n'a au final pas tant impacté les développements en raison de la répartition des tâches. Il reste quelque points à éclaircir sur le lien entre le projet et le sujet du cours, et le choix de la technologie.
 
 ### Anass
 
