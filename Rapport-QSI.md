@@ -4,7 +4,7 @@
 
 1. [Contexte](#contexte)
 2. [Service d’échanges](#service-déchanges)
-   1. Gestion de l'équipe
+   1. [Gestion de l'équipe](#gestion-de-léquipe)
    2. [Réalisation](#réalisation)
 	   1. [RabbitMQ et la gestion des messages](#rabbitmq-et-la-gestion-des-messages)
 	   2. [Sendgrid et les envois d'email](#sendgrid-et-les-envois-demail)
@@ -13,13 +13,13 @@
 	   5. [Futur de l'application](#futur-de-lapplication)
    3. [Documentations](#documentations)
 3. [Coordination du programme NoSchool](#coordination-du-programme-noSchool)
-   1. Gestion des équipes
-   2. Documentations
+   1. [Gestion des équipes](#gestion-des-équipes)
+   2. [Documentation](#documentation)
 4. [Conclusions personnelles](#conclusions-personnelles)
-   1. Alexis
-   2. Edouard
-   3. Anass
-   4. Mathieu
+   1. [Alexis](#Alexis)
+   2. [Edouard](#Edouard)
+   3. [Anass](#Anass)
+   4. [Mathieu](#Mathieu)
 
 ## Contexte
 La société Not Only a School - NoSchool - est une société nouvellement créée et qui souhaite se positionner
