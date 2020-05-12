@@ -138,7 +138,7 @@ let job =
   );
 ```
 
-CRONJOB de mise a blanc du fichier invoices.csv
+TODO: mise a blanc du fichier invoices.csv apres Envoi des factures du mois en cours
 
 #### CI CD
 
@@ -155,8 +155,10 @@ TravisCI propose nativement les interactions avec Heroku, mais pas avec CleverCl
 ![travisCI](https://zupimages.net/up/20/19/unny.png)
 
 Des difficultées a faire fonctionner la CI travis Shell nous avaient fait tester une CI Circle Ci sur les conseils de l'équipe Forum. Cette CI est elle aussi fonctionnelle et nous permet d'avoir une CI travis pour toutes les branches et la Ci CircleCI dédié a la branche Master
-[CI Travis CI Multibranche Pipiline](https://travis-ci.com/github/NoSchool2K20/5ServiceEchanges)
-[CI Circle CI branche Master](https://app.circleci.com/pipelines/github/NoSchool2K20/5ServiceEchanges)
+* [CI Travis CI branche Master](https://travis-ci.com/github/NoSchool2K20/5ServiceEchanges)
+* [CI Circle CI branche Master](https://app.circleci.com/pipelines/github/NoSchool2K20/5ServiceEchanges)
+
+**Url de demo**: https://noschool5prd.cleverapps.io/
 
 #### Futur de l'application
 
